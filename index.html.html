@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Perfect Match</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                    },
+                    keyframes: {
+                        moveStripes: {
+                            from: {
+                                backgroundPosition: '0 0'
+                            },
+                            to: {
+                                backgroundPosition: '30px 0'
+                            },
+                        }
+                    },
+                    animation: {
+                        stripes: 'moveStripes 1s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities { .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; } .custom-scrollbar { scrollbar-color: #0088CC #f1f1f1; scrollbar-width: thin; } .progress-striped { background-color:
+        #fcc063; background-image: linear-gradient(45deg, rgba(255,255,255,0.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.2) 75%, transparent 75%, transparent) !important; background-size: 30px 30px !important;
+        animation: moveStripes 1s linear infinite; } .gold-glow { box-shadow: -10px 0px 25px -5px rgba(220,38,38,0.4); } .sidebar-before::before { content: ''; position: absolute; left: -40px; top: 192px; width: 96px; height: 96px; background: rgba(0,0,0,0.4);
+        border-radius: 50%; filter: blur(40px); pointer-events: none; } .header-curve { background: #008DD2; clip-path: ellipse(130% 130% at 50% 130%); } .xp-tooltip { position: absolute; top: -40px; right: -24px; display: flex; flex-direction: column;
+        align-items: center; } .mobile-sidebar { position: fixed; top: 0; left: 0; height: 100%; width: 280px; background: #0056D2; color: white; z-index: 101; padding: 32px; display: flex; flex-direction: column; box-shadow: 4px 0 30px rgba(0,0,0,0.3);
+        transform: translateX(-100%); transition: transform 0.3s ease-in-out; } .mobile-sidebar.open { transform: translateX(0); } .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; } .sidebar-overlay.open
+        { display: block; } .mobile-tab-btn { flex: 1; padding: 14px; border-radius: 50px; font-weight: 900; font-size: 11px; text-transform: uppercase; letter-spacing: -0.5px; border: none; background: transparent; color: #aaa; transition: all 0.3s;
+        cursor: pointer; } .mobile-tab-btn.active { background: #008DD2; color: white; box-shadow: 0 2px 8px rgba(0,0,0,0.15); } .tab-panel { display: none; } .tab-panel.active { display: block; } .scroll-down-btn { position: absolute; bottom: 80px; left:
+        50%; transform: translateX(-50%); width: 64px; height: 64px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.15); border: none; cursor: pointer; z-index: 10;
+        } } @keyframes moveStripes { from { background-position: 0 0; } to { background-position: 30px 0; } }
+    </style>
+</head>
+
+<body class="font-nunito bg-white h-full overflow-hidden">
+
+    <!-- ==================== DESKTOP (lg+) ==================== -->
+    <section class="hidden lg:flex flex-col w-full bg-white" style="max-height:100vh;overflow:hidden;">
+
+        <!-- Top Nav -->
+        <div class="flex items-center px-4 py-3 bg-white">
+            <img src="/image/logo.png" class="mr-3" style="height:70px;width:auto;" alt="Logo">
+            <div class="flex-1 flex items-center gap-4" style="padding-left:100px;">
+                <div>
+                    <h1 class="font-black mb-0" style="font-size:26px;color:#2D3154;">Ciao, Dr. Luca!</h1>
+                    <p class="mb-0" style="color:#A0AEC0;font-size:15px;font-weight:400;">Inizia la giornata con un nuovo corso!</p>
+                </div>
+                <div class="relative flex items-center justify-end" style="height:56px;width:240px;">
+                    <div class="absolute right-0 rounded-full" style="width:180px;height:48px;background:#1C58F2;box-shadow:0 10px 20px rgba(0,0,0,0.15);"></div>
+                    <div class="absolute flex items-center justify-center gold-glow rounded-full z-10" style="left:40px;width:180px;height:40px;background:#FBBF24;">
+                        <span style="font-size:28px;font-weight:900;color:#1A202C;padding-left:60px;">345</span>
+                        <img src="/image/headlogo.png" style="padding-left:20px;width:64px;" alt>
+                    </div>
+                </div>
+            </div>
+            <img src="/image/download.jpg" class="rounded-full mr-3 object-cover" style="width:80px;height:80px;" alt="Profile">
+        </div>
+
+        <!-- Body -->
+        <div class="flex flex-1 overflow-hidden">
+
+            <!-- Sidebar -->
+            <aside class="sidebar-before flex flex-col mt-2.5 text-white px-4 flex-shrink-0 relative overflow-hidden" style="width:255px;background:#0056D2;border-radius:0 45px 0 0;">
+                <div class="mt-10 mb-4">
+                    <a href="#" class="block w-full text-white text-center font-bold rounded-lg no-underline" style="background:#15242B;font-size:18px;padding:0.7rem 0;text-decoration:none;">Dashboard</a>
+                </div>
+                <nav class="flex-1 overflow-auto no-scrollbar">
+                    <div class="flex flex-col gap-8 px-2 mt-2">
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-base text-white opacity-90 hover:opacity-100" style="text-decoration:none;color:#FFFBFB;">
+                            <svg width="18" height="20" fill="none"><path d="M4 0C2.939 0 1.922.421 1.172 1.172.421 1.922 0 2.939 0 4v12c0 1.061.421 2.078 1.172 2.828C1.922 19.579 2.939 20 4 20h14V0H4zm4 3h7v2H8V3zM2 16c0-.53.211-1.039.586-1.414C2.961 14.211 3.47 14 4 14h12v4H4c-.53 0-1.039-.211-1.414-.586C2.211 17.039 2 16.53 2 16z" fill="white"/></svg>
+                            <span>Bacheca annunci</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-base text-white opacity-90 hover:opacity-100" style="text-decoration:none;">
+                            <img src="/image/icon.png" alt style="width:20px;height:20px;object-fit:contain;">
+                            <span>Simulatore</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-base text-white opacity-90 hover:opacity-100" style="text-decoration:none;">
+                            <svg width="24" height="24" fill="none"><path d="M12 18l4-4-1.4-1.4L13 14.2V10h-2v4.2l-1.6-1.6L8 14l4 4zM5 21c-.55 0-1.021-.196-1.412-.587C3.197 20.022 3.001 19.551 3 19V6.525c0-.233.038-.458.113-.675.075-.217.188-.417.337-.6l1.25-1.525c.183-.233.412-.413.687-.538C5.662 3.062 5.95 2.999 6.25 3h11.5c.3 0 .588.063.863.188s.504.304.687.537L20.55 5.25c.15.183.263.383.338.6.075.217.113.442.112.675V19c0 .55-.196 1.021-.587 1.413C20.022 20.805 19.551 21.001 19 21H5zm.4-15h13.2L17.75 5H6.25L5.4 6z" fill="white"/></svg>
+                            <span>Simulazioni archiviate</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-base text-white opacity-90 hover:opacity-100" style="text-decoration:none;">
+                            <svg width="24" height="24" fill="none"><path d="M14 15C14.2833 15 14.5293 14.896 14.738 14.688C14.9467 14.48 15.0507 14.234 15.05 13.95C15.0493 13.666 14.9453 13.4203 14.738 13.213C14.5307 13.0057 14.2847 12.9013 14 12.9C13.7153 12.8987 13.4697 13.003 13.263 13.213C13.0563 13.423 12.952 13.6687 12.95 13.95C12.948 14.2313 13.0523 14.4773 13.263 14.688C13.4737 14.8987 13.7193 15.0027 14 15ZM14 11.8C14.1833 11.8 14.3543 11.7333 14.513 11.6C14.6717 11.4667 14.7673 11.2917 14.8 11.075C14.8333 10.875 14.904 10.6917 15.012 10.525C15.12 10.3583 15.316 10.1333 15.6 9.85C16.1 9.35 16.4333 8.94567 16.6 8.637C16.7667 8.32833 16.85 7.966 16.85 7.55C16.85 6.8 16.5873 6.18733 16.062 5.712C15.5367 5.23667 14.8493 4.99933 14 5C13.45 5 12.95 5.125 12.5 5.375C12.05 5.625 11.6917 5.98333 11.425 6.45C11.325 6.61667 11.3167 6.79167 11.4 6.975C11.4833 7.15833 11.625 7.29167 11.825 7.375C12.0083 7.45833 12.1877 7.46667 12.363 7.4C12.5383 7.33333 12.684 7.21667 12.8 7.05C12.95 6.83333 13.125 6.671 13.325 6.563C13.525 6.455 13.75 6.40067 14 6.4C14.4 6.4 14.725 6.51267 14.975 6.738C15.225 6.96333 15.35 7.26733 15.35 7.65C15.35 7.88333 15.2833 8.10433 15.15 8.313C15.0167 8.52167 14.7833 8.784 14.45 9.1C13.9667 9.51667 13.6583 9.83767 13.525 10.063C13.3917 10.2883 13.3083 10.6173 13.275 11.05C13.2583 11.25 13.321 11.425 13.463 11.575C13.605 11.725 13.784 11.8 14 11.8ZM8 18C7.45 18 6.97933 17.8043 6.588 17.413C6.19667 17.0217 6.00067 16.5507 6 16V4C6 3.45 6.196 2.97933 6.588 2.588C6.98 2.19667 7.45067 2.00067 8 2H20C20.55 2 21.021 2.196 21.413 2.588C21.805 2.98 22.0007 3.45067 22 4V16C22 16.55 21.8043 17.021 21.413 17.413C21.0217 17.805 20.5507 18.0007 20 18H8ZM4 22C3.45 22 2.97933 21.8043 2.588 21.413C2.19667 21.0217 2.00067 20.5507 2 20V7C2 6.71667 2.096 6.47933 2.288 6.288C2.48 6.09667 2.71733 6.00067 3 6C3.28267 5.99933 3.52033 6.09533 3.713 6.288C3.90567 6.48067 4.00133 6.718 4 7V20H17C17.2833 20 17.521 20.096 17.713 20.288C17.905 20.48 18.0007 20.7173 18 21C17.9993 21.2827 17.9033 21.5203 17.712 21.713C17.5207 21.9057 17.2833 22.0013 17 22H4Z" fill="white"/></svg>
+                            <span>Quadernino degli errori</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-base text-white opacity-90 hover:opacity-100" style="text-decoration:none;">
+                            <svg width="20" height="20" fill="none"><path d="M12 1.172c-.544 0-1.078.6-1.078 1.453 0 .853.534 1.453 1.078 1.453.544 0 1.078-.6 1.078-1.453 0-.853-.534-1.453-1.078-1.453zM7.127 1.311l-.755.377c.708 1.415 2.408 2.663 3.853 3.49l.665 8.65h.688V9h.844v4.828h.688l.665-8.65c1.444-.827 3.145-2.075 3.853-3.49l-.755-.377c-.933 1.402-2.104 2.304-3.343 2.708-.342.54-.884.902-1.53.902-.644 0-1.186-.362-1.529-.901-1.239-.405-2.41-1.306-3.344-2.709zm.795 13.36v4.5H1.172v3.657h21.656v-1.407H16.078v-4.5H7.922z" fill="white"/></svg>
+                            <span>Simulazione ufficiale</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-base text-white opacity-90 hover:opacity-100" style="text-decoration:none;">
+                            <svg width="20" height="20" fill="none"><path d="M10 20c5.523 0 10-4.477 10-10S15.523 0 10 0 0 4.477 0 10s4.477 10 10 10zm6-10c0 1.187-.352 2.347-1.011 3.334-.66.987-1.597 1.756-2.693 2.21-1.097.454-2.303.573-3.467.341-1.164-.232-2.233-.803-3.072-1.642L10 10V4c1.591 0 3.117.632 4.243 1.757C15.368 6.883 16 8.409 16 10z" fill="white"/></svg>
+                            <span>Le mie statistiche</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="mt-auto pt-3 pb-3 mb-3">
+                    <button class="w-full flex items-center gap-3 bg-white text-red-500 border-0 px-6 py-3 rounded-full font-black cursor-pointer shadow-md hover:bg-gray-50 active:scale-95 transition-all" style="font-size:15px;">
+                        <i class="fas fa-sign-out-alt" style="transform:rotate(180deg);font-size:14px;"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col px-4 lg:px-5 pt-2 overflow-hidden">
+
+                <!-- XP Banner -->
+                <div class="flex items-center justify-between rounded-lg mb-4 px-4 flex-shrink-0" style="height:128px;background:linear-gradient(90deg,#D1E9FF,#8BBDF9,#0E69D0);">
+                    <img src="/image/doc.png" style="width:140px;height:auto;object-fit:contain;" alt="Doctor">
+                    <div class="flex-1 mx-4">
+                        <div class="relative flex items-center rounded-full px-1" style="height:28px;background:rgba(255,255,255,0.4);">
+                            <div class="progress-striped flex items-center rounded-full relative" style="height:20px;width:56%;">
+                                <span class="font-bold px-3 rounded-full bg-white" style="font-size:10px;color:#0056D2;">500 XP</span>
+                                <div class="xp-tooltip">
+                                    <div class="bg-white rounded-lg px-3 py-1 shadow-md font-black" style="font-size:10px;color:#0056D2;">650 XP</div>
+                                    <div class="flex items-center justify-center rounded-full border-2 border-white shadow-md" style="background:#0056D2;width:20px;height:20px;margin-top:-4px;">
+                                        <i class="fas fa-chevron-down text-white" style="font-size:8px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="absolute right-0 mr-4 font-black" style="font-size:14px;color:#666;opacity:0.6;">800 XP</span>
+                        </div>
+                    </div>
+                    <img src="/image/appendicamice 3.png" style="width:140px;height:auto;object-fit:contain;opacity:0.9;" alt="Doctor Lock">
+                </div>
+
+                <!-- Two columns -->
+                <div class="flex flex-1 gap-4 overflow-hidden">
+
+                    <!-- Announcements -->
+                    <div class="flex flex-col overflow-hidden" style="flex:1.5;">
+                        <div class="flex-1 overflow-auto custom-scrollbar pr-4">
+                            <!-- Card -->
+                            <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                                <div class="flex items-center gap-3 mb-1">
+                                    <img src="/image/images.jpg" class="rounded-full object-cover" style="width:32px;height:32px;" alt>
+                                    <h3 class="font-black m-0" style="font-size:18px;color:#0088CC;">Admin logica test 1</h3>
+                                </div>
+                                <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;line-height:1.4;">Lorem ipsum is simply dummy text of the printing and typesetting industry.</p>
+                            </div>
+                            <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                                <div class="flex items-center gap-3 mb-1">
+                                    <img src="/image/images.jpg" class="rounded-full object-cover" style="width:32px;height:32px;" alt>
+                                    <h3 class="font-black m-0" style="font-size:18px;color:#0088CC;">Admin logica test 2</h3>
+                                </div>
+                                <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;line-height:1.4;">Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                            </div>
+                            <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                                <div class="flex items-center gap-3 mb-1">
+                                    <img src="/image/images.jpg" class="rounded-full object-cover" style="width:32px;height:32px;" alt>
+                                    <h3 class="font-black m-0" style="font-size:18px;color:#0088CC;">Admin logica test 3</h3>
+                                </div>
+                                <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;line-height:1.4;">Standard dummy text ever since the 1500s.</p>
+                            </div>
+                            <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                                <div class="flex items-center gap-3 mb-1">
+                                    <img src="/image/images.jpg" class="rounded-full object-cover" style="width:32px;height:32px;" alt>
+                                    <h3 class="font-black m-0" style="font-size:18px;color:#0088CC;">Admin logica test 4</h3>
+                                </div>
+                                <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;line-height:1.4;">Lorem ipsum is simply dummy text.</p>
+                            </div>
+                            <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                                <div class="flex items-center gap-3 mb-1">
+                                    <img src="/image/images.jpg" class="rounded-full object-cover" style="width:32px;height:32px;" alt>
+                                    <h3 class="font-black m-0" style="font-size:18px;color:#0088CC;">Admin logica test 5</h3>
+                                </div>
+                                <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;line-height:1.4;">This card is now accessible by scrolling down.</p>
+                            </div>
+                            <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                                <div class="flex items-center gap-3 mb-1">
+                                    <img src="/image/images.jpg" class="rounded-full object-cover" style="width:32px;height:32px;" alt>
+                                    <h3 class="font-black m-0" style="font-size:18px;color:#0088CC;">Admin logica test 6</h3>
+                                </div>
+                                <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;line-height:1.4;">Keep scrolling to see more content.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="flex flex-col p-4 items-center flex-shrink-0 overflow-hidden" style="flex:1;background:linear-gradient(180deg,#0a254d 0%,#0056D2 100%);border-radius:40px 40px 0 0;min-height:400px;">
+                        <div class="text-center mb-4 flex-shrink-0 px-5 py-2" style="border:1px solid #F3A222;width:115%;border-radius:12px;">
+                            <h2 class="text-white font-bold mb-0" style="font-size:28px;letter-spacing:0.1em;">LEADERBOARD</h2>
+                        </div>
+                        <div class="w-full flex-1 pb-3">
+                            <!-- Rank 1 -->
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full border border-yellow-400 mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#ca8a04;">1</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="relative flex-shrink-0" style="width:32px;height:32px;">
+                                            <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden border-2 border-white" style="background:rgba(59,130,246,0.2);">
+                                                <div class="rounded-full flex items-center justify-center" style="width:24px;height:24px;background:#FBBF24;">
+                                                    <i class="fas fa-crown text-white" style="font-size:8px;"></i>
+                                                </div>
+                                            </div>
+                                            <div class="absolute text-white text-center rounded font-black" style="bottom:-4px;left:-4px;right:-4px;background:#ef4444;font-size:5px;padding:2px 0;">Winner</div>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:14px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1 mt-1" style="color:#f59e0b;font-size:7px;">
+                                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;font-weight:500;color:#D0BD46;">2980</span>
+                            </div>
+                            <!-- Rank 2 -->
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full border border-gray-400 mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#6b7280;">2</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full flex-shrink-0" style="width:32px;height:32px;background:#96A7FF;border:3px solid #334155;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:14px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1 mt-1" style="color:#f59e0b;font-size:7px;">
+                                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;font-weight:500;color:#D0BD46;">2721</span>
+                            </div>
+                            <!-- Rank 3 -->
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#f97316;border:1px solid #f97316;">3</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full flex-shrink-0" style="width:32px;height:32px;background:#96A7FF;border:3px solid #F19C69;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:14px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1 mt-1" style="color:#f59e0b;font-size:7px;">
+                                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;font-weight:500;color:#D0BD46;">2579</span>
+                            </div>
+                            <!-- Rank 4 -->
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#f97316;border:1px solid #f97316;">4</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full flex-shrink-0" style="width:32px;height:32px;background:#96A7FF;border:3px solid #F19C69;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:14px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1 mt-1" style="color:#f59e0b;font-size:7px;">
+                                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;font-weight:500;color:#D0BD46;">2579</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TABLET (md only) ==================== -->
+    <section class="hidden md:flex lg:hidden flex-col bg-white" style="height:100vh;overflow:hidden;">
+
+        <!-- Top Nav -->
+        <div class="flex items-center px-4 pt-4 pb-3 bg-white">
+            <img src="/image/logo.png" style="height:80px;width:auto;" alt="Logo">
+            <div class="flex-1 pl-4">
+                <h1 class="font-bold mb-0" style="font-size:20px;color:#2D3154;">Ciao, Dr. Luca!</h1>
+                <p class="mb-0" style="color:#A0AEC0;font-size:10px;font-weight:400;">Inizia la giornata con un nuovo corso!</p>
+            </div>
+            <img src="/image/download.jpg" class="rounded-full object-cover" style="width:64px;height:64px;" alt="Profile">
+        </div>
+
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar-before flex flex-col mt-2.5 text-white px-4 flex-shrink-0 relative overflow-hidden" style="width:255px;background:#0056D2;border-radius:0 45px 0 0;">
+                <div class="mt-10 mb-4">
+                    <a href="#" class="block w-full text-white text-center font-bold py-3 rounded-lg" style="background:#15242B;font-size:16px;text-decoration:none;">Dashboard</a>
+                </div>
+                <nav class="flex-1 overflow-auto no-scrollbar">
+                    <div class="flex flex-col gap-4 px-2">
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:14px;color:#FFFBFB;text-decoration:none;">
+                            <svg width="18" height="20" fill="none"><path d="M4 0C2.939 0 1.922.421 1.172 1.172.421 1.922 0 2.939 0 4v12c0 1.061.421 2.078 1.172 2.828C1.922 19.579 2.939 20 4 20h14V0H4zm4 3h7v2H8V3zM2 16c0-.53.211-1.039.586-1.414C2.961 14.211 3.47 14 4 14h12v4H4c-.53 0-1.039-.211-1.414-.586C2.211 17.039 2 16.53 2 16z" fill="white"/></svg>
+                            <span>Bacheca annunci</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:14px;text-decoration:none;">
+                            <img src="/image/icon.png" alt style="width:20px;height:20px;"><span>Simulatore</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:14px;text-decoration:none;">
+                            <svg width="22" height="22" fill="none"><path d="M12 18l4-4-1.4-1.4L13 14.2V10h-2v4.2l-1.6-1.6L8 14l4 4zM5 21c-.55 0-1.021-.196-1.412-.587C3.197 20.022 3.001 19.551 3 19V6.525c0-.233.038-.458.113-.675.075-.217.188-.417.337-.6l1.25-1.525c.183-.233.412-.413.687-.538C5.662 3.062 5.95 2.999 6.25 3h11.5c.3 0 .588.063.863.188s.504.304.687.537L20.55 5.25c.15.183.263.383.338.6.075.217.113.442.112.675V19c0 .55-.196 1.021-.587 1.413C20.022 20.805 19.551 21.001 19 21H5zm.4-15h13.2L17.75 5H6.25L5.4 6z" fill="white"/></svg>
+                            <span>Simulazioni archiviate</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:14px;text-decoration:none;">
+                            <svg width="22" height="22" fill="none"><path d="M14 15c.283 0 .529-.104.738-.312.209-.208.313-.454.312-.738-.001-.284-.105-.53-.312-.737C14.531 12.906 14.285 12.901 14 12.9c-.285-.001-.53.103-.737.313-.207.21-.312.456-.313.737-.002.281.102.527.313.738.211.211.456.315.737.312zm0-3.2c.183 0 .354-.067.513-.2.169-.133.264-.308.287-.525.033-.2.104-.383.212-.55.108-.167.304-.392.588-.675.5-.5.833-.905 1-.213.167-.312.75-.55.762C16.85 8.8 16.85 7.966 16.85 7.55c0-.75-.263-1.363-.788-1.838C15.537 5.237 14.849 4.999 14 5c-.55 0-1.05.125-1.5.375-.45.25-.808.608-1.075 1.075-.1.167-.108.342.025.525.133.183.275.316.475.4.183.083.363.091.538.025.175-.067.321-.183.437-.35.15-.217.325-.38.525-.487C13.525 6.455 13.75 6.401 14 6.4c.4 0 .725.113.975.338.25.225.375.529.375.912 0 .233-.067.454-.2.662-.133.209-.367.471-.7.788-.483.417-.792.738-.925.963-.133.225-.217.554-.25.987-.017.2.046.375.188.525.142.15.321.225.537.225zM8 18c-.55 0-1.021-.196-1.412-.587C6.197 17.022 6.001 16.551 6 16V4c0-.55.196-1.021.588-1.412C6.98 2.197 7.451 2.001 8 2h12c.55 0 1.021.196 1.413.588.392.392.587.863.587 1.412v12c0 .55-.196 1.021-.587 1.413C21.022 17.805 20.551 18.001 20 18H8zm-4 4c-.55 0-1.021-.196-1.412-.587C2.197 21.022 2.001 20.551 2 20V7c0-.283.096-.521.288-.712C2.48 6.097 2.717 6.001 3 6c.283-.001.52.095.713.288.193.193.288.43.287.712v13h13c.283 0 .521.096.713.288.192.192.287.43.287.712-.001.283-.097.52-.288.713C17.521 21.906 17.283 22.001 17 22H4z" fill="white"/></svg>
+                            <span>Quadernino degli errori</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:14px;text-decoration:none;">
+                            <svg width="22" height="22" fill="none"><path d="M12 1.172c-.544 0-1.078.6-1.078 1.453 0 .853.534 1.453 1.078 1.453.544 0 1.078-.6 1.078-1.453 0-.853-.534-1.453-1.078-1.453zM7.127 1.311l-.755.377c.708 1.415 2.408 2.663 3.853 3.49l.665 8.65h.688V9h.844v4.828h.688l.665-8.65c1.444-.827 3.145-2.075 3.853-3.49l-.755-.377c-.933 1.402-2.104 2.304-3.343 2.708-.342.54-.884.902-1.53.902-.644 0-1.186-.362-1.529-.901-1.239-.405-2.41-1.306-3.344-2.709zm.795 13.36v4.5H1.172v3.657h21.656v-1.407H16.078v-4.5H7.922z" fill="white"/></svg>
+                            <span>Simulazione ufficiale</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:14px;text-decoration:none;">
+                            <svg width="20" height="20" fill="none"><path d="M10 20c5.523 0 10-4.477 10-10S15.523 0 10 0 0 4.477 0 10s4.477 10 10 10zm6-10c0 1.187-.352 2.347-1.011 3.334-.66.987-1.597 1.756-2.693 2.21-1.097.454-2.303.573-3.467.341-1.164-.232-2.233-.803-3.072-1.642L10 10V4c1.591 0 3.117.632 4.243 1.757C15.368 6.883 16 8.409 16 10z" fill="white"/></svg>
+                            <span>Le mie statistiche</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="mt-auto pt-3 pb-3 mb-3">
+                    <button class="w-full flex items-center gap-3 bg-white text-red-500 border-0 px-6 py-3 rounded-full font-black cursor-pointer shadow-md hover:bg-gray-50" style="font-size:13px;">
+                        <i class="fas fa-sign-out-alt" style="transform:rotate(180deg);font-size:13px;"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main -->
+            <div class="flex-1 overflow-auto px-4 pt-3">
+                <!-- XP Banner -->
+                <div class="flex items-center justify-between rounded-lg mb-4 px-4" style="height:112px;background:linear-gradient(90deg,#D1E9FF,#8BBDF9,#0E69D0);">
+                    <img src="/image/doc.png" style="width:120px;height:auto;" alt="Doctor">
+                    <div class="flex-1 mx-3">
+                        <div class="relative flex items-center rounded-full px-1" style="height:28px;background:rgba(255,255,255,0.4);">
+                            <div class="progress-striped flex items-center rounded-full relative" style="height:16px;width:56%;">
+                                <span class="font-bold px-3 py-1 rounded-full bg-white" style="font-size:10px;color:#0056D2;">500 XP</span>
+                                <div class="xp-tooltip">
+                                    <div class="bg-white rounded-lg px-3 shadow-md font-black" style="font-size:10px;color:#0056D2;padding-top:4px;padding-bottom:4px;">650 XP</div>
+                                    <div class="flex items-center justify-center rounded-full border-2 border-white shadow-md" style="background:#0056D2;width:20px;height:20px;margin-top:-4px;">
+                                        <i class="fas fa-chevron-down text-white" style="font-size:8px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="absolute right-0 mr-4 font-black" style="font-size:14px;color:#666;opacity:0.6;">800 XP</span>
+                        </div>
+                    </div>
+                    <img src="/image/appendicamice 3.png" style="width:120px;height:auto;opacity:0.9;" alt>
+                </div>
+                <!-- Content Row -->
+                <div class="flex gap-4 pb-4" style="min-height:400px;">
+                    <div class="flex-1">
+                        <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                            <div class="flex items-center gap-3 mb-1"><img src="/image/images.jpg" class="rounded-full" style="width:32px;height:32px;" alt>
+                                <h3 class="font-black m-0" style="font-size:16px;color:#0088CC;">Admin logica test 1</h3>
+                            </div>
+                            <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;">Lorem ipsum is simply dummy text of the printing and typesetting industry.</p>
+                        </div>
+                        <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                            <div class="flex items-center gap-3 mb-1"><img src="/image/images.jpg" class="rounded-full" style="width:32px;height:32px;" alt>
+                                <h3 class="font-black m-0" style="font-size:16px;color:#0088CC;">Admin logica test 2</h3>
+                            </div>
+                            <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;">Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        </div>
+                        <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                            <div class="flex items-center gap-3 mb-1"><img src="/image/images.jpg" class="rounded-full" style="width:32px;height:32px;" alt>
+                                <h3 class="font-black m-0" style="font-size:16px;color:#0088CC;">Admin logica test 3</h3>
+                            </div>
+                            <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;">Standard dummy text ever since the 1500s.</p>
+                        </div>
+                        <div class="p-5 rounded-xl border mb-3" style="background:rgba(153,153,153,0.15);border-color:rgba(0,0,0,0.05);">
+                            <div class="flex items-center gap-3 mb-1"><img src="/image/images.jpg" class="rounded-full" style="width:32px;height:32px;" alt>
+                                <h3 class="font-black m-0" style="font-size:16px;color:#0088CC;">Admin logica test 4</h3>
+                            </div>
+                            <p class="m-0" style="font-size:12px;color:#9ca3af;font-weight:700;">Lorem ipsum is simply dummy text.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col p-4 items-center flex-shrink-0" style="flex:1;background:linear-gradient(180deg,#0a254d 0%,#0056D2 100%);border-radius:40px 40px 0 0;min-height:350px;">
+                        <div class="text-center mb-4 px-4 py-2" style="border:1px solid #F3A222;border-radius:12px;">
+                            <h2 class="text-white font-bold mb-0" style="font-size:22px;letter-spacing:0.1em;">LEADERBOARD</h2>
+                        </div>
+                        <div class="w-full overflow-auto custom-scrollbar pb-2">
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full border border-yellow-400 mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#ca8a04;">1</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="relative" style="width:32px;height:32px;">
+                                            <div class="w-full h-full rounded-full flex items-center justify-center border-2 border-white" style="background:rgba(59,130,246,0.2);">
+                                                <div class="rounded-full flex items-center justify-center" style="width:24px;height:24px;background:#FBBF24;"><i class="fas fa-crown text-white" style="font-size:8px;"></i></div>
+                                            </div>
+                                            <div class="absolute text-white text-center rounded font-black" style="bottom:-4px;left:-4px;right:-4px;background:#ef4444;font-size:5px;padding:2px 0;">Winner</div>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:13px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;color:#D0BD46;font-weight:500;">2980</span>
+                            </div>
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full border border-gray-400 mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#6b7280;">2</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full" style="width:32px;height:32px;background:#96A7FF;border:3px solid #334155;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:13px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;color:#D0BD46;font-weight:500;">2721</span>
+                            </div>
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#f97316;border:1px solid #f97316;">3</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full" style="width:32px;height:32px;background:#96A7FF;border:3px solid #F19C69;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:13px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:12px;color:#D0BD46;font-weight:500;">2579</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MOBILE (sm and below) ==================== -->
+    <section class="block md:hidden">
+        <div class="w-full h-screen bg-white relative overflow-hidden flex flex-col">
+
+            <!-- Sidebar Overlay -->
+            <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+            <!-- Mobile Drawer -->
+            <div class="mobile-sidebar" id="mobileSidebar">
+                <div class="flex justify-between items-center mb-4 flex-shrink-0">
+                    <button onclick="closeSidebar()" class="bg-transparent border-0 text-white p-0 cursor-pointer" style="font-size:24px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="mb-4 flex-shrink-0">
+                    <a href="#" class="block w-full text-white text-center font-bold py-2 rounded-lg" style="background:#1e293b;font-size:14px;text-decoration:none;">Dashboard</a>
+                </div>
+                <nav class="flex-1 overflow-auto no-scrollbar">
+                    <div class="flex flex-col gap-4 px-2">
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:12px;color:#FFFBFB;text-decoration:none;">
+                            <svg width="18" height="20" fill="none"><path d="M4 0C2.939 0 1.922.421 1.172 1.172.421 1.922 0 2.939 0 4v12c0 1.061.421 2.078 1.172 2.828C1.922 19.579 2.939 20 4 20h14V0H4zm4 3h7v2H8V3zM2 16c0-.53.211-1.039.586-1.414C2.961 14.211 3.47 14 4 14h12v4H4c-.53 0-1.039-.211-1.414-.586C2.211 17.039 2 16.53 2 16z" fill="white"/></svg>
+                            <span>Bacheca annunci</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:12px;text-decoration:none;">
+                            <img src="/image/icon.png" alt style="width:20px;height:20px;"><span>Simulatore</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:12px;text-decoration:none;">
+                            <svg width="24" height="24" fill="none"><path d="M12 18l4-4-1.4-1.4L13 14.2V10h-2v4.2l-1.6-1.6L8 14l4 4zM5 21c-.55 0-1.021-.196-1.412-.587C3.197 20.022 3.001 19.551 3 19V6.525c0-.233.038-.458.113-.675.075-.217.188-.417.337-.6l1.25-1.525c.183-.233.412-.413.687-.538C5.662 3.062 5.95 2.999 6.25 3h11.5c.3 0 .588.063.863.188s.504.304.687.537L20.55 5.25c.15.183.263.383.338.6.075.217.113.442.112.675V19c0 .55-.196 1.021-.587 1.413C20.022 20.805 19.551 21.001 19 21H5zm.4-15h13.2L17.75 5H6.25L5.4 6z" fill="white"/></svg>
+                            <span>Simulazioni archiviate</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:12px;text-decoration:none;">
+                            <svg width="24" height="24" fill="none"><path d="M14 15c.283 0 .529-.104.738-.312.209-.208.313-.454.312-.738-.001-.284-.105-.53-.312-.737C14.531 12.906 14.285 12.901 14 12.9c-.285-.001-.53.103-.737.313-.207.21-.312.456-.313.737-.002.281.102.527.313.738.211.211.456.315.737.312zM8 18c-.55 0-1.021-.196-1.412-.587C6.197 17.022 6.001 16.551 6 16V4c0-.55.196-1.021.588-1.412C6.98 2.197 7.451 2.001 8 2h12c.55 0 1.021.196 1.413.588.392.392.587.863.587 1.412v12c0 .55-.196 1.021-.587 1.413C21.022 17.805 20.551 18.001 20 18H8zm-4 4c-.55 0-1.021-.196-1.412-.587C2.197 21.022 2.001 20.551 2 20V7c0-.283.096-.521.288-.712C2.48 6.097 2.717 6.001 3 6c.283-.001.52.095.713.288.193.193.288.43.287.712v13h13c.283 0 .521.096.713.288.192.192.287.43.287.712-.001.283-.097.52-.288.713C17.521 21.906 17.283 22.001 17 22H4z" fill="white"/></svg>
+                            <span>Quadernino degli errori</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:12px;text-decoration:none;">
+                            <svg width="24" height="24" fill="none"><path d="M12 1.172c-.544 0-1.078.6-1.078 1.453 0 .853.534 1.453 1.078 1.453.544 0 1.078-.6 1.078-1.453 0-.853-.534-1.453-1.078-1.453zM7.127 1.311l-.755.377c.708 1.415 2.408 2.663 3.853 3.49l.665 8.65h.688V9h.844v4.828h.688l.665-8.65c1.444-.827 3.145-2.075 3.853-3.49l-.755-.377c-.933 1.402-2.104 2.304-3.343 2.708-.342.54-.884.902-1.53.902-.644 0-1.186-.362-1.529-.901-1.239-.405-2.41-1.306-3.344-2.709zm.795 13.36v4.5H1.172v3.657h21.656v-1.407H16.078v-4.5H7.922z" fill="white"/></svg>
+                            <span>Simulazione ufficiale</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 pl-1 font-semibold text-white opacity-90 hover:opacity-100" style="font-size:12px;text-decoration:none;">
+                            <svg width="20" height="20" fill="none"><path d="M10 20c5.523 0 10-4.477 10-10S15.523 0 10 0 0 4.477 0 10s4.477 10 10 10zm6-10c0 1.187-.352 2.347-1.011 3.334-.66.987-1.597 1.756-2.693 2.21-1.097.454-2.303.573-3.467.341-1.164-.232-2.233-.803-3.072-1.642L10 10V4c1.591 0 3.117.632 4.243 1.757C15.368 6.883 16 8.409 16 10z" fill="white"/></svg>
+                            <span>Le mie statistiche</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="mt-auto pt-4 pb-2">
+                    <button class="w-full flex items-center gap-3 bg-white text-red-500 border-0 px-6 py-3 rounded-full font-black cursor-pointer shadow-md hover:bg-gray-50" style="font-size:14px;">
+                        <i class="fas fa-sign-out-alt" style="transform:rotate(180deg);font-size:13px;"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Header Curve -->
+            <div class="header-curve px-4 flex-shrink-0" style="padding-bottom:60px;padding-top:80px;">
+                <div class="flex items-center" style="padding-top:16px;">
+                    <button onclick="openSidebar()" class="flex items-center justify-center rounded-full border-0 cursor-pointer flex-shrink-0" style="width:32px;height:32px;background:#33A3DB;">
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M10.518 6.906c1.036.003 1.876.885 1.882 1.976v1.934c-.007 1.093-.846 1.977-1.882 1.984H8.683c-1.035-.007-1.872-.891-1.876-1.984V8.882c0-1.092.84-1.976 1.876-1.976h1.835zM2.635 6.906c.193-.022.381.074.484.247.103.173.103.393 0 .566-.103.173-.291.269-.484.247H1.882c-.481 0-.872.409-.875.916v1.91c.012.503.398.906.875.916h1.847c.231.002.454-.096.617-.268.163-.172.255-.406.255-.65V7.925l-.008-.071c-.009-.19.079-.373.234-.476.175-.117.399-.11.567.017.168.127.245.349.196.56V10.81c0 1.095-.842 1.983-1.881 1.983H1.882C.851 12.771.021 11.897 0 10.81V8.883c0-.525.198-1.03.551-1.4.353-.37.832-.578 1.33-.577h.754z" fill="white"/></svg>
+                    </button>
+                    <div class="flex items-center justify-between flex-1">
+                        <h1 class="text-white mb-0 pl-4 font-bold" style="font-size:18px;letter-spacing:-0.5px;">Ciao, dr. Luca!</h1>
+                        <div class="flex items-center justify-center rounded-full font-black" style="background:#FBBF24;padding:4px 24px;color:#000;font-size:14px;box-shadow:0 4px 15px rgba(0,0,0,0.2);">345</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XP Progress mobile -->
+            <div class="absolute w-full px-10" style="top:145px;z-index:5;">
+                <div class="rounded-full flex items-center p-1" style="background:rgba(255,255,255,0.3);height:32px;box-shadow:0 8px 25px rgba(0,0,0,0.1);">
+                    <div class="progress-striped rounded-full relative flex items-center" style="width:50%;height:100%;">
+                        <span class="font-black rounded-full px-2 bg-white" style="font-size:8px;color:#008DD2;margin-left:4px;padding-top:4px;padding-bottom:4px;">500 XP</span>
+                        <div class="absolute flex flex-col items-center" style="top:-28px;right:-20px;">
+                            <div class="font-medium rounded-full px-3 bg-white shadow-md" style="color:#3B82F6;font-size:8px;padding-top:4px;padding-bottom:4px;">650 XP</div>
+                            <div class="flex items-center justify-center rounded-full border-2 border-white" style="background:#3B82F6;width:20px;height:20px;margin-top:-6px;">
+                                <i class="fas fa-chevron-down text-white" style="font-size:8px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="absolute font-black" style="right:66px;font-size:10px;color:white;opacity:0.7;">800 XP</span>
+                </div>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="px-10 flex-shrink-0" style="margin-top:56px;position:relative;z-index:6;">
+                <div class="flex bg-white rounded-full p-1" style="border:1px solid rgba(0,0,0,0.06);">
+                    <button class="mobile-tab-btn active" id="tab-corsi" onclick="switchTab('corsi')">Corsi</button>
+                    <button class="mobile-tab-btn" id="tab-storico" onclick="switchTab('storico')">Storico</button>
+                    <button class="mobile-tab-btn" id="tab-leaderboard" onclick="switchTab('leaderboard')">Leaderboard</button>
+                </div>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-auto px-4 pt-4" id="scroll-container" style="padding-bottom:100px !important;">
+
+                <!-- Corsi Tab -->
+                <div class="tab-panel active" id="panel-corsi">
+                    <div class="flex flex-col gap-3">
+                        <div class="rounded-lg p-4" style="background:#f3f6f9;border:1px solid rgba(0,0,0,0.03);">
+                            <h3 class="text-center font-black mb-2 uppercase" style="font-size:18px;color:#008DD2;">Admin logica test</h3>
+                            <p class="m-0" style="color:#9ca3af;font-size:11px;font-weight:700;">Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        </div>
+                        <div class="rounded-lg p-4" style="background:#f3f6f9;">
+                            <h3 class="text-center font-black mb-2 uppercase" style="font-size:18px;color:#008DD2;">Admin logica test</h3>
+                            <p class="m-0" style="color:#9ca3af;font-size:11px;font-weight:700;">Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        </div>
+                        <div class="rounded-lg p-4" style="background:#f3f6f9;">
+                            <h3 class="text-center font-black mb-2 uppercase" style="font-size:18px;color:#008DD2;">Admin logica test</h3>
+                            <p class="m-0" style="color:#9ca3af;font-size:11px;font-weight:700;">Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        </div>
+                        <div class="rounded-lg p-4" style="background:#f3f6f9;">
+                            <h3 class="text-center font-black mb-2 uppercase" style="font-size:18px;color:#008DD2;">Admin logica test</h3>
+                            <p class="m-0" style="color:#9ca3af;font-size:11px;font-weight:700;">Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        </div>
+                        <div class="rounded-lg p-4" style="background:#f3f6f9;">
+                            <h3 class="text-center font-black mb-2 uppercase" style="font-size:18px;color:#008DD2;">Admin logica test</h3>
+                            <p class="m-0" style="color:#9ca3af;font-size:11px;font-weight:700;">Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Storico Tab -->
+                <div class="tab-panel" id="panel-storico">
+                    <div class="flex items-center justify-center py-10">
+                        <p style="color:#9ca3af;font-weight:900;font-style:italic;">Nessuna simulazione disponibile.</p>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Tab -->
+                <div class="tab-panel" id="panel-leaderboard">
+                    <div class="p-4 text-white" style="background:linear-gradient(180deg,#0a254d 0%,#0056D2 100%);border-radius:35px;">
+                        <h2 class="text-center font-black mb-4 py-2 rounded-lg uppercase" style="font-size:14px;letter-spacing:3px;border:1px solid #F3A222;">Leaderboard</h2>
+                        <div class="flex flex-col gap-3">
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full border border-yellow-400 mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#ca8a04;">1</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="relative" style="width:32px;height:32px;">
+                                            <div class="w-full h-full rounded-full flex items-center justify-center border-2 border-white" style="background:rgba(59,130,246,0.2);">
+                                                <div class="rounded-full flex items-center justify-center" style="width:24px;height:24px;background:#FBBF24;"><i class="fas fa-crown text-white" style="font-size:8px;"></i></div>
+                                            </div>
+                                            <div class="absolute text-white text-center rounded font-black" style="bottom:-4px;left:-4px;right:-4px;background:#ef4444;font-size:5px;padding:2px 0;">Winner</div>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:11px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:11px;font-weight:900;color:rgba(202,138,4,0.6);">2980</span>
+                            </div>
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full border border-gray-400 mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#6b7280;">2</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full" style="width:32px;height:32px;background:rgba(59,130,246,0.4);border:3px solid #334155;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:11px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:11px;font-weight:900;color:rgba(202,138,4,0.6);">2721</span>
+                            </div>
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#f97316;border:1px solid #f97316;">3</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full" style="width:32px;height:32px;background:rgba(251,146,60,0.5);border:3px solid #f97316;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:11px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:11px;font-weight:900;color:rgba(202,138,4,0.6);">2579</span>
+                            </div>
+                            <div class="bg-white rounded-xl px-6 py-3 flex items-center justify-between shadow-md">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex items-center justify-center rounded-full mr-2" style="width:20px;height:20px;font-size:10px;font-weight:700;color:#f97316;border:1px solid #f97316;">4</div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="rounded-full" style="width:32px;height:32px;background:rgba(251,146,60,0.5);border:3px solid #f97316;"></div>
+                                        <div>
+                                            <p class="mb-0 font-black" style="font-size:11px;color:#1f2937;">Giulia Verdini</p>
+                                            <div class="flex gap-1" style="color:#f59e0b;font-size:7px;margin-top:2px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span style="font-size:11px;font-weight:900;color:rgba(202,138,4,0.6);">2579</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Down Button -->
+            <div class="absolute flex justify-center" style="bottom:80px;left:0;right:0;pointer-events:none;z-index:10;">
+                <button onclick="scrollDown()" class="scroll-down-btn" style="pointer-events:auto;">
+                    <div class="flex items-center justify-center rounded-full" style="width:44px;height:44px;background:#33A3DB;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 21l-12-18h24z"/></svg>
+                    </div>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function openSidebar() {
+            document.getElementById('mobileSidebar').classList.add('open');
+            document.getElementById('sidebarOverlay').classList.add('open');
+        }
+
+        function closeSidebar() {
+            document.getElementById('mobileSidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('open');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.mobile-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+        }
+
+        function scrollDown() {
+            document.getElementById('scroll-container').scrollBy({
+                top: 300,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+
+</html>
